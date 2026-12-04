@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>My Expense Tracker</h1>
+        <p>Manage your money smartly and track your spending</p>
+    </header>
+
+    <nav class="navbar">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#income">Income</a>
+        <a href="#expense">Expenses</a>
+        <a href="#transactions">Transactions</a>
+        <a href="#summary">Monthly Summary</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <h2>Dashboard Overview</h2>
+
+            <div class="dashboard">
+                <div class="card income-card">
+                    <h3>Total Income</h3>
+                    <p id="totalIncome">₹0.00</p>
+                </div>
+
+                <div class="card expense-card">
+                    <h3>Total Expenses</h3>
+                    <p id="totalExpenses">₹0.00</p>
+                </div>
+
+                <div class="card balance-card">
+                    <h3>Remaining Balance</h3>
+                    <p id="balance">₹0.00</p>
+                </div>
+
+                <div class="card transaction-card">
+                    <h3>Transactions</h3>
+                    <p id="transactionCount">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Income Form -->
+        <section id="income" class="form-section">
+            <h2>Add Income</h2>
+
+            <form id="incomeForm">
+                <label for="incomeSource">Income Source</label>
+                <input type="text" id="incomeSource"
+                    placeholder="Enter income source" required>
+
+                <label for="incomeAmount">Amount (₹)</label>
+                <input type="number" id="incomeAmount"
+                    placeholder="Enter amount" min="0.01"
+                    step="0.01" required>
+
+                <label for="incomeDate">Date</label>
+                <input type="date" id="incomeDate" required>
+
+                <button type="submit">Add Income</button>
+            </form>
+        </section>
+
+        <!-- Expense Form -->
+        <section id="expense" class="form-section">
+            <h2>Add Expense</h2>
+
+            <form id="expenseForm">
+                <label for="expenseName">Expense Name</label>
+                <input type="text" id="expenseName"
+                    placeholder="Enter expense name" required>
+
+                <label for="expenseAmount">Amount (₹)</label>
+                <input type="number" id="expenseAmount"
+                    placeholder="Enter amount" min="0.01"
+                    step="0.01" required>
+
+                <label for="expenseCategory">Category</label>
+                <select id="expenseCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option>
+                    <option>Shopping</option>
+                    <option>Travel</option>
+                    <option>Education</option>
+                    <option>Entertainment</option>
+                    <option>Bills</option>
+                    <option>Health</option>
+                    <option>Others</option>
+                </select>
+
+                <label for="expenseDate">Date</label>
+                <input type="date" id="expenseDate" required>
+
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option>Cash</option>
+                    <option>UPI</option>
+                    <option>Debit Card</option>
+                    <option>Credit Card</option>
+                    <option>Bank Transfer</option>
+                    <option>Other</option>
+                </select>
+
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+
+        <!-- Transaction History -->
+        <section id="transactions">
+            <h2>Transaction History</h2>
+
+            <div class="filters">
+                <input type="text" id="searchInput"
+                    placeholder="Search transactions...">
+
+                <select id="typeFilter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+                </select>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option>Food</option>
+                    <option>Shopping</option>
+                    <option>Travel</option>
+                    <option>Education</option>
+                    <option>Entertainment</option>
+                    <option>Bills</option>
+                    <option>Health</option>
+                    <option>Others</option>
+                </select>
+
+                <input type="date" id="dateFilter">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Amount</th>
+                            <th>Category / Source</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Payment</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList">
+                        <tr>
+                            <td colspan="7">No transactions yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button id="clearAll" class="clear-btn" type="button">
+                Clear All Transactions
+            </button>
+        </section>
+
+        <!-- Monthly Summary -->
+        <section id="summary">
+            <h2>Monthly Summary</h2>
+
+            <div class="dashboard">
+                <div class="card income-card">
+                    <h3>Monthly Income</h3>
+                    <p id="monthlyIncome">₹0.00</p>
+                </div>
+
+                <div class="card expense-card">
+                    <h3>Monthly Expenses</h3>
+                    <p id="monthlyExpenses">₹0.00</p>
+                </div>
+
+                <div class="card balance-card">
+                    <h3>Monthly Savings</h3>
+                    <p id="monthlySavings">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h3>Expense Breakdown by Category</h3>
+                <div id="expenseChart" class="chart"></div>
+                <div id="chartLegend" class="legend"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>My Expense Tracker | Manage Your Money Wisely</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
